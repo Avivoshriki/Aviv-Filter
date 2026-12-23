@@ -1,0 +1,14 @@
+name: Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -B build
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AvivFilter-Windows-VST3
+          path: build/AvivFilter_artefacts/Release/VST3/
+          if-no-files-found: error
